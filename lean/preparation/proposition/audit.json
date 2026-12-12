@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first positive source index is included. Repeated terms and decreases are permitted, while a zero or negative term violates positivity.",
+      "clause": "positive-integer-recurrence",
+      "conclusion": "The hypotheses introduce the whole class of original recurrent sequences for the equivalence about count recurrences and characteristic roots.",
+      "definitions": "The natural index zero represents source index one. The integer coefficients of the recurrence are supplied by the annihilating monic polynomial.",
+      "dependencies": "The annihilation predicate inside minimalCharacteristic sums coefficient-weighted forward shifts over the polynomial support.",
+      "hypotheses": "The sequence values are strictly positive integers. The accompanying monic integer polynomial must annihilate the sequence at every initial index.",
+      "nonvacuity": "The pinned solution supplies a strictly positive integer sequence whose minimal integer recurrence satisfies this hypothesis.",
+      "quantifiers": "Every integer-valued sequence is considered, with strict positivity tested at every index and the polynomial hypothesis imposed on that sequence.",
+      "scope_and_credit": "This clause comes from the opening sentence of John C’s Conjecture block in revision two of MathOverflow question 516232.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence is tested at source index one as well as later indices. A zero characteristic root is allowed, which is consistent with the original third motivation example.",
+      "clause": "minimal-characteristic-polynomial",
+      "conclusion": "The natural degree inequality asserts least degree among the eligible polynomials, expressing the characteristic polynomial of the minimal recurrence.",
+      "definitions": "Forward-shift annihilation evaluates each coefficient at its corresponding shift. Polynomial support omits exactly the terms with zero coefficient.",
+      "dependencies": "The degree comparison and annulling relation use integer polynomials before the separate map into complex coefficients for root tests.",
+      "hypotheses": "The candidate is monic and annihilates the original sequence. Each polynomial used in the degree comparison satisfies these same hypotheses.",
+      "nonvacuity": "The fixed witness has a monic annihilator of degree four, and the upstream declaration certifies its least degree.",
+      "quantifiers": "Annihilation holds for every starting index, and minimality compares the chosen polynomial to every monic integer annihilator of the same sequence.",
+      "scope_and_credit": "John C names the characteristic polynomial of the minimal recurrence in the Conjecture block. The frozen assumptions spell out its forward-shift meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal weights still have their own positions. An empty digit set gives zero assignments at positive lengths, and the length-zero convention gives one empty tuple.",
+      "clause": "ordered-zero-sum-prefix-count",
+      "conclusion": "The finite cardinality yields exactly the nonnegative integer count of the ordered assignments whose weighted sum vanishes.",
+      "definitions": "A function on Fin n with values in the subtype of digits is the ordered tuple in the display. Its subtype condition is the integer weighted sum equation.",
+      "dependencies": "The definition uses the finite type of functions into a finite set and cardinality of the subtype given by a decidable integer equality.",
+      "hypotheses": "The sequence’s ordered original prefix determines the weights, and each chosen digit belongs to the given finite subset of the integers.",
+      "nonvacuity": "For the digit set consisting of zero alone, every positive prefix has its all-zero assignment and its count is one.",
+      "quantifiers": "For each finite integer digit set and each prefix length, the count ranges over all choices of a digit at every prefix position.",
+      "scope_and_credit": "This display is quoted from John C’s Conjecture block. The later bounded-carry method is Trureturing’s proof of the registered counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shifts by one align the first source length with length one and exclude length zero. The zero count sequence for the empty digit set admits an order-one recurrence.",
+      "clause": "eventual-linear-count-recurrence",
+      "conclusion": "The left side of the characterization asks that each of the count sequences individually have such a constant-coefficient recurrence.",
+      "definitions": "The count is cast to the complex numbers and compared to a finite linear combination of the previous counts with the same coefficients at every eligible index.",
+      "dependencies": "The original post explains the count property via rationality of the positive-length generating function and complex-finiteness, which permits a finite initial segment.",
+      "hypotheses": "The recurrence is homogeneous and has positive finite order, with complex coefficients and a natural cutoff as permitted by the source’s rational generating function formulation.",
+      "nonvacuity": "An all-zero assignment is unique for the singleton zero alphabet, so its constant count has an order-one recurrence. The fixed counterexample gives witnesses for all finite alphabets.",
+      "quantifiers": "Within each digit set’s recurrence, the positive order, coefficient vector and cutoff are chosen first. The equality then holds for all indices at or beyond the cutoff.",
+      "scope_and_credit": "The eventual recurrence convention captures John C’s stated generating-function question. Trureturing’s stronger integer recurrence is the witness used in the disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A root of modulus exactly one violates this clause. Roots of norm strictly below or strictly above one satisfy its inequality.",
+      "clause": "no-unit-circle-roots",
+      "conclusion": "The norm inequality excludes all roots of modulus one, expressing the first of the three root conditions.",
+      "definitions": "The integer polynomial is mapped to complex coefficients. A point belongs to the unit circle exactly when its complex norm equals one.",
+      "dependencies": "The coefficient map preserves the integer polynomial structure and allows the root predicate to range over the complex numbers.",
+      "hypotheses": "The condition applies to the roots of the specified minimal polynomial. The quantified complex number is tested after it is known to be a root.",
+      "nonvacuity": "For the polynomial with sole root two the test is a genuine restriction and is satisfied. The linear polynomial with sole root one fails it.",
+      "quantifiers": "Every complex number that is a root of the mapped characteristic polynomial is subject to this first condition.",
+      "scope_and_credit": "The exclusion of roots on the unit circle is the first condition in John C’s complete characterization in the Conjecture block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiple root strictly inside the unit circle is allowed by this clause. A root exactly on the circle is handled by the first condition.",
+      "clause": "simple-roots-outside-unit-circle",
+      "conclusion": "For each such root the multiplicity equals one, giving the source condition that every root outside the unit circle is simple.",
+      "definitions": "Root multiplicity is taken in the polynomial after mapping its coefficients into the complex numbers. A simple root has multiplicity one.",
+      "dependencies": "This clause uses the same mapped polynomial and norm as the first root clause, along with Mathlib’s root multiplicity for complex polynomials.",
+      "hypotheses": "Both being a root of the mapped polynomial and having norm strictly above one are antecedents of the multiplicity implication.",
+      "nonvacuity": "A simple root at two obeys the test, while a repeated root at two gives a concrete violation as in the original second motivation example.",
+      "quantifiers": "The second clause quantifies over every complex root and imposes the multiplicity test whenever that root has norm greater than one.",
+      "scope_and_credit": "Simplicity of the roots outside the unit circle is the second condition of John C’s Conjecture block and has its own motivation example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with identical roots give the quotient one. If there are zero or one roots outside the circle, this condition holds automatically.",
+      "clause": "root-of-unity-ratios",
+      "conclusion": "For each eligible pair the quotient has finite multiplicative order, which is the third root condition asked for in the source statement.",
+      "definitions": "A complex number is a root of unity precisely when some strictly positive integer power equals one. Lean applies this test to the quotient of the two roots.",
+      "dependencies": "The implication depends on the complex coefficient map and on the standard positive-power characterization of roots of unity.",
+      "hypotheses": "Both numbers are roots of the same complex polynomial and have norm strictly above one, so the denominator of the quotient is nonzero.",
+      "nonvacuity": "The pinned witness has roots two and the positive square root of two, whose quotient has norm greater than one and fails the test.",
+      "quantifiers": "Every pair of complex roots outside the circle is quantified. The positive exponent is chosen within the scope of the pair.",
+      "scope_and_credit": "John C proposed the ratio condition. Trureturing’s fixed counterexample shows that it need not hold when all digit-set counts are recurrent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes empty digit sets, sequences with repeated weights and polynomials with roots on or inside the circle as eligible input cases.",
+      "clause": "entire-equivalence",
+      "conclusion": "The equivalence asserts both sufficiency of the conjunction for universal digit-set recurrence and necessity of the conjunction given universal digit-set recurrence.",
+      "definitions": "The left side uses ordered prefix counts and eventual complex recurrence. The right side is the conjunction of exactly the three complex-root tests.",
+      "dependencies": "The equivalence uses all the local definitions in the frozen Lean target and the displayed characterization on the original post.",
+      "hypotheses": "Both directions take the same strictly positive integer sequence and its least-degree monic integer annihilator as input.",
+      "nonvacuity": "The fixed witness makes the left side true and the right side false, directly settling the universal equivalence in its negative direction.",
+      "quantifiers": "The sequence and its polynomial are universally quantified outside the equivalence. Inside the left side, every finite digit set has its own recurrence witnesses.",
+      "scope_and_credit": "The full equivalence belongs to John C’s Conjecture block. The fixed Trureturing theorem gives the disproof of that equivalence through the necessity direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a95b509f0b3253da6150cb08f3f75108a68ce9c9889ef6074450b1ba7fc819f",
+  "repository": "lean4human/L4H-20261212-042158-E5CC-ZeroSumPrefixCountCharacterization",
+  "reviewer_operation": "site-review-jgWPXIllH1bzsDaT_DX9U5X02nrfo1GXYS2EObsXK9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full Conjecture block of revision two, together with the preceding complex-finiteness paragraph for the recurrence convention, accounts for the positive integer input, its minimal characteristic polynomial, ordered zero-sum prefix counting, the universal digit-set recurrence property, and all three complex-root clauses in both directions. The motivation examples and the separate literature and restricted sufficiency inquiries in the final paragraph concern additional context and questions.",
+  "source_digest": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8",
+  "target_id": "proposition"
+}
