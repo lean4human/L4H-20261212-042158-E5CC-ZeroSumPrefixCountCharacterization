@@ -24,6 +24,30 @@
           "value": "这个猜想询问能否用最小递推的根判定所有有限整数数字集的零和前缀计数是否具有有理生成函数。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty digit set yields zero counts at positive lengths. The count at length zero can be one by the empty tuple convention because the recurrence addresses positive lengths. Roots of modulus exactly one fail the first condition.",
+        "correspondence": {
+          "conclusion": "For every finite integer digit set the count sequence eventually obeys a positive-order recurrence over the complex numbers if and only if all three complex-root conditions hold.",
+          "correspondence": "Source term one is Lean index zero. The count works on exact finite prefix positions, and the recurrence formula starts with count length one. The three clauses use complex modulus, multiplicity and a positive integer exponent.",
+          "definitions": "The characteristic polynomial is a monic integer forward-shift annihilator of least degree. The count is the cardinality of the ordered zero-weight assignments to the original prefix.",
+          "hypotheses": "The input sequence has positive integer terms and satisfies an integer recurrence across its original positive indices. Its specified characteristic polynomial meets the monicity, annihilation and least-degree requirements.",
+          "reviewer": "site-review-jgWPXIllH1bzsDaT_DX9U5X02nrfo1GXYS2EObsXK9Q",
+          "scope": "This is the unrestricted equivalence posed by John C. The literature question and the two settings for the sufficiency question appear in the final paragraph as separate inquiries.",
+          "source_statement": "The complete characterization in the Conjecture block of John C’s MathOverflow question 516232, revision two, is the statement under review."
+        },
+        "dependencies": "The source correspondence follows from the displayed conjecture and the original post’s complex recurrence convention. The frozen Lean target uses Mathlib integer polynomials, finite types and complex numbers. The separate solution imports the pinned upstream result.",
+        "domains": "The sequence and polynomial coefficients are integral, the digit sets are finite subsets of the integers, and counts are natural numbers. Count coefficients and polynomial roots are complex.",
+        "evidence": {
+          "audit_sha256": "928c5cbfc3ed99acab7d3961a6f53a9a9cef9eaf377495b884f6123aa50883e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a95b509f0b3253da6150cb08f3f75108a68ce9c9889ef6074450b1ba7fc819f"
+        },
+        "nonvacuity": "The fixed Trureturing witness has a positive integer sequence, a certified minimal polynomial and recurrent counts for every finite digit set. Its two specified expanding roots violate the ratio condition.",
+        "preparer": "site-publication-a767dffb744f849c47ff2df2480a7650c8e9a4ac",
+        "reviewer": "site-review-jgWPXIllH1bzsDaT_DX9U5X02nrfo1GXYS2EObsXK9Q",
+        "source_sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8",
+        "target_digest": "2c05c312fa09a8eb304aef9a58365ac066f5393ce61c0ec258fdc70ead3c9657"
+      },
       "source": {
         "authors": [
           "John C"
@@ -34,7 +58,7 @@
         "revision": "a767dffb744f849c47ff2df2480a7650c8e9a4ac",
         "sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c05c312fa09a8eb304aef9a58365ac066f5393ce61c0ec258fdc70ead3c9657"
     }
   }

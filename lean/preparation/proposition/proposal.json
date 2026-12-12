@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a_n)_{n\\ge 1}$ be a sequence of positive integers satisfying a linear recurrence with constant integer coefficients",
+      "id": "positive-integer-recurrence",
+      "lean_fragment": "∀ (a : ℕ → ℤ) (p : Polynomial ℤ), (∀ n, 0 < a n) → minimalCharacteristic a p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimal characteristic polynomial is the monic integer polynomial of least degree whose forward-shift recurrence holds at every positive index.",
+      "id": "minimal-characteristic-polynomial",
+      "lean_fragment": "∀ n, ∑ j ∈ p.support, p.coeff j * a (n + j) = 0\n  let minimalCharacteristic (a : ℕ → ℤ) (p : Polynomial ℤ) : Prop :=\n    p.Monic ∧ annihilates a p ∧\n      ∀ q : Polynomial ℤ, q.Monic → annihilates a q → p.natDegree ≤ q.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$S_n(D) = \\#\\left\\{(\\varepsilon_1,\\ldots,\\varepsilon_n)\\in D^n : \\sum_{i=1}^n \\varepsilon_i a_i = 0\\right\\}.$$",
+      "id": "ordered-zero-sum-prefix-count",
+      "lean_fragment": "let sourceCount (a : ℕ → ℤ) (D : Finset ℤ) (n : ℕ) : ℕ := by\n    classical\n    exact Fintype.card {d : Fin n → ↥D // ∑ i, (d i : ℤ) * a i = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count recurrence may use complex coefficients and hold from a sufficiently large index. Its order, coefficients, and starting index may depend on the digit set.",
+      "id": "eventual-linear-count-recurrence",
+      "lean_fragment": "let countRecurrence (s : ℕ → ℕ) : Prop :=\n    ∃ k : ℕ, 0 < k ∧ ∃ c : Fin k → ℂ, ∃ N : ℕ, ∀ n ≥ N,\n      (s (n + k + 1) : ℂ) = ∑ i : Fin k, c i * (s (n + i + 1) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P(x)$ has no roots on the unit circle",
+      "id": "no-unit-circle-roots",
+      "lean_fragment": "let q := p.map (Int.castRingHom ℂ)\n    (∀ z : ℂ, q.IsRoot z → ‖z‖ ≠ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every root outside the unit circle is simple",
+      "id": "simple-roots-outside-unit-circle",
+      "lean_fragment": "(∀ z : ℂ, q.IsRoot z → 1 < ‖z‖ → q.rootMultiplicity z = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the ratio of any two roots outside the unit circle is a root of unity.",
+      "id": "root-of-unity-ratios",
+      "lean_fragment": "(∀ z w : ℂ, q.IsRoot z → q.IsRoot w → 1 < ‖z‖ → 1 < ‖w‖ →\n      ∃ k : ℕ, 0 < k ∧ (z / w) ^ k = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $(S_n(D))_{n\\ge 1}$ satisfies a constant-coefficient linear recurrence for every finite set $D\\subset\\mathbb{Z}$ if and only if $P(x)$ has no roots on the unit circle, every root outside the unit circle is simple, and the ratio of any two roots outside the unit circle is a root of unity.",
+      "id": "entire-equivalence",
+      "lean_fragment": "∀ (a : ℕ → ℤ) (p : Polynomial ℤ), (∀ n, 0 < a n) → minimalCharacteristic a p →\n    ((∀ D : Finset ℤ, countRecurrence (sourceCount a D)) ↔ rootConditions p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a767dffb744f849c47ff2df2480a7650c8e9a4ac",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement gives both directions of the proposed criterion and counts ordered assignments to positions in the original prefix. The registered counterexample settles the equivalence by refuting necessity.",
+      "credit": "John C posed the conjecture in revision two of MathOverflow question 516232. Trureturing supplied the counterexample recorded in Theorem One dot Ten of A Counterexample to the Zero-Sum Count Characterization and its fixed Lean declaration.",
+      "motivation": "John C used computations to ask when counting zero sums over prefixes yields rational generating functions for every finite integer digit set. The conjecture proposes three conditions on the roots of the minimal recurrence.",
+      "statement": "Does the following equivalence hold?\n\n> Let $(a_n)_{n\\ge 1}$ be a sequence of positive integers satisfying a linear recurrence with constant integer coefficients, and let $P(x)\\in\\mathbb{Z}[x]$ be the characteristic polynomial of its minimal recurrence. For every finite set $D\\subset\\mathbb{Z}$, define\n>\n> $$S_n(D) = \\#\\left\\{(\\varepsilon_1,\\ldots,\\varepsilon_n)\\in D^n : \\sum_{i=1}^n \\varepsilon_i a_i = 0\\right\\}.$$\n>\n> Then $(S_n(D))_{n\\ge 1}$ satisfies a constant-coefficient linear recurrence for every finite set $D\\subset\\mathbb{Z}$ if and only if $P(x)$ has no roots on the unit circle, every root outside the unit circle is simple, and the ratio of any two roots outside the unit circle is a root of unity.\n\nQuoted from John C’s MathOverflow question 516232, revision 2, with HTML formatting adapted for display. [Original revision](https://mathoverflow.net/revisions/516232/2) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+      "title": "A characteristic-root criterion for zero-sum prefix counts"
+    },
+    "zh": {
+      "contribution": "冻结命题给出所猜测判据的两个方向，并保留在原序列前缀各位置上作有序赋值的计数。已登记的反例推翻必要性，从而否证该充要命题。",
+      "credit": "John C 在 MathOverflow 第 516232 题第 2 版提出猜想。Trureturing 在《零和计数判据的一个反例》的定理一点一零及其固定 Lean 声明中给出反例。",
+      "motivation": "John C 根据计算提出一个问题，询问何时每个有限整数数字集的零和前缀计数都有有理生成函数，并对最小特征多项式的根提出三项条件。",
+      "statement": "下列等价关系是否成立？\n\n设 $(a_n)_{n\\ge 1}$ 为满足某个常整数系数线性递推的正整数序列，$P(x)\\in\\mathbb{Z}[x]$ 为其最小递推的特征多项式。对每个有限集合 $D\\subset\\mathbb{Z}$，定义\n\n$$S_n(D)=\\#\\left\\{(\\varepsilon_1,\\ldots,\\varepsilon_n)\\in D^n : \\sum_{i=1}^{n}\\varepsilon_i a_i=0\\right\\}.$$\n\n那么，对每个有限集合 $D\\subset\\mathbb{Z}$，序列 $(S_n(D))_{n\\ge 1}$ 都满足某个常系数线性递推，当且仅当 $P(x)$ 没有单位圆上的根、单位圆外的每个根都是单根，且单位圆外任意两个根之比都是单位根。\n\n译自 John C 的 MathOverflow 第 516232 题第 2 版猜想段落。[原文修订版](https://mathoverflow.net/revisions/516232/2) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。",
+      "title": "零和前缀计数满足线性递推的特征根判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042158-E5CC-ZeroSumPrefixCountCharacterization",
+  "review_scope": {
+    "boundary_cases": "An empty digit set yields zero counts at positive lengths. The count at length zero can be one by the empty tuple convention because the recurrence addresses positive lengths. Roots of modulus exactly one fail the first condition.",
+    "correspondence": {
+      "conclusion": "For every finite integer digit set the count sequence eventually obeys a positive-order recurrence over the complex numbers if and only if all three complex-root conditions hold.",
+      "correspondence": "Source term one is Lean index zero. The count works on exact finite prefix positions, and the recurrence formula starts with count length one. The three clauses use complex modulus, multiplicity and a positive integer exponent.",
+      "definitions": "The characteristic polynomial is a monic integer forward-shift annihilator of least degree. The count is the cardinality of the ordered zero-weight assignments to the original prefix.",
+      "hypotheses": "The input sequence has positive integer terms and satisfies an integer recurrence across its original positive indices. Its specified characteristic polynomial meets the monicity, annihilation and least-degree requirements.",
+      "reviewer": "site-review-jgWPXIllH1bzsDaT_DX9U5X02nrfo1GXYS2EObsXK9Q",
+      "scope": "This is the unrestricted equivalence posed by John C. The literature question and the two settings for the sufficiency question appear in the final paragraph as separate inquiries.",
+      "source_statement": "The complete characterization in the Conjecture block of John C’s MathOverflow question 516232, revision two, is the statement under review."
+    },
+    "dependencies": "The source correspondence follows from the displayed conjecture and the original post’s complex recurrence convention. The frozen Lean target uses Mathlib integer polynomials, finite types and complex numbers. The separate solution imports the pinned upstream result.",
+    "domains": "The sequence and polynomial coefficients are integral, the digit sets are finite subsets of the integers, and counts are natural numbers. Count coefficients and polynomial roots are complex.",
+    "nonvacuity": "The fixed Trureturing witness has a positive integer sequence, a certified minimal polynomial and recurrent counts for every finite digit set. Its two specified expanding roots violate the ratio condition.",
+    "preparer": "site-publication-a767dffb744f849c47ff2df2480a7650c8e9a4ac",
+    "reviewer": "site-review-jgWPXIllH1bzsDaT_DX9U5X02nrfo1GXYS2EObsXK9Q",
+    "source_sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8",
+    "target_digest": "2c05c312fa09a8eb304aef9a58365ac066f5393ce61c0ec258fdc70ead3c9657"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John C"
+    ],
+    "locator": "John C, MathOverflow question 516232, revision 2, the full equivalence in the Conjecture block.",
+    "path": "README.md",
+    "prior_credit": "John C posed the characterization. Trureturing’s Theorem 1.10 refutes the claimed necessity of the root-of-unity ratio by an alternating positive integer sequence with recurrent counts for every finite integer digit set.",
+    "revision": "a767dffb744f849c47ff2df2480a7650c8e9a4ac",
+    "sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8"
+  },
+  "source_digest": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8",
+  "sources": {
+    "README.md": {
+      "sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let annihilates (a : ℕ → ℤ) (p : Polynomial ℤ) : Prop :=\n    ∀ n, ∑ j ∈ p.support, p.coeff j * a (n + j) = 0\n  let minimalCharacteristic (a : ℕ → ℤ) (p : Polynomial ℤ) : Prop :=\n    p.Monic ∧ annihilates a p ∧\n      ∀ q : Polynomial ℤ, q.Monic → annihilates a q → p.natDegree ≤ q.natDegree\n  let sourceCount (a : ℕ → ℤ) (D : Finset ℤ) (n : ℕ) : ℕ := by\n    classical\n    exact Fintype.card {d : Fin n → ↥D // ∑ i, (d i : ℤ) * a i = 0}\n  let countRecurrence (s : ℕ → ℕ) : Prop :=\n    ∃ k : ℕ, 0 < k ∧ ∃ c : Fin k → ℂ, ∃ N : ℕ, ∀ n ≥ N,\n      (s (n + k + 1) : ℂ) = ∑ i : Fin k, c i * (s (n + i + 1) : ℂ)\n  let rootConditions (p : Polynomial ℤ) : Prop :=\n    let q := p.map (Int.castRingHom ℂ)\n    (∀ z : ℂ, q.IsRoot z → ‖z‖ ≠ 1) ∧\n    (∀ z : ℂ, q.IsRoot z → 1 < ‖z‖ → q.rootMultiplicity z = 1) ∧\n    (∀ z w : ℂ, q.IsRoot z → q.IsRoot w → 1 < ‖z‖ → 1 < ‖w‖ →\n      ∃ k : ℕ, 0 < k ∧ (z / w) ^ k = 1)\n  ∀ (a : ℕ → ℤ) (p : Polynomial ℤ), (∀ n, 0 < a n) → minimalCharacteristic a p →\n    ((∀ D : Finset ℤ, countRecurrence (sourceCount a D)) ↔ rootConditions p)\n",
+    "state": "preparing",
+    "target_digest": "2c05c312fa09a8eb304aef9a58365ac066f5393ce61c0ec258fdc70ead3c9657"
+  },
+  "target_id": "proposition"
+}
