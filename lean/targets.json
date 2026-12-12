@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042158-E5CC-ZeroSumPrefixCountCharacterization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equivalence hold?\n\n> Let $(a_n)_{n\\ge 1}$ be a sequence of positive integers satisfying a linear recurrence with constant integer coefficients, and let $P(x)\\in\\mathbb{Z}[x]$ be the characteristic polynomial of its minimal recurrence. For every finite set $D\\subset\\mathbb{Z}$, define\n>\n> $$S_n(D) = \\#\\left\\{(\\varepsilon_1,\\ldots,\\varepsilon_n)\\in D^n : \\sum_{i=1}^n \\varepsilon_i a_i = 0\\right\\}.$$\n>\n> Then $(S_n(D))_{n\\ge 1}$ satisfies a constant-coefficient linear recurrence for every finite set $D\\subset\\mathbb{Z}$ if and only if $P(x)$ has no roots on the unit circle, every root outside the unit circle is simple, and the ratio of any two roots outside the unit circle is a root of unity.\n\nQuoted from John C’s MathOverflow question 516232, revision 2, with HTML formatting adapted for display. [Original revision](https://mathoverflow.net/revisions/516232/2) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+          "title": "A characteristic-root criterion for zero-sum prefix counts",
+          "value": "The conjecture asks whether the roots of the minimal recurrence determine when all finite-digit zero-sum prefix counts have rational generating functions."
+        },
+        "zh": {
+          "statement": "下列等价关系是否成立？\n\n设 $(a_n)_{n\\ge 1}$ 为满足某个常整数系数线性递推的正整数序列，$P(x)\\in\\mathbb{Z}[x]$ 为其最小递推的特征多项式。对每个有限集合 $D\\subset\\mathbb{Z}$，定义\n\n$$S_n(D)=\\#\\left\\{(\\varepsilon_1,\\ldots,\\varepsilon_n)\\in D^n : \\sum_{i=1}^{n}\\varepsilon_i a_i=0\\right\\}.$$\n\n那么，对每个有限集合 $D\\subset\\mathbb{Z}$，序列 $(S_n(D))_{n\\ge 1}$ 都满足某个常系数线性递推，当且仅当 $P(x)$ 没有单位圆上的根、单位圆外的每个根都是单根，且单位圆外任意两个根之比都是单位根。\n\n译自 John C 的 MathOverflow 第 516232 题第 2 版猜想段落。[原文修订版](https://mathoverflow.net/revisions/516232/2) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。",
+          "title": "零和前缀计数满足线性递推的特征根判据",
+          "value": "这个猜想询问能否用最小递推的根判定所有有限整数数字集的零和前缀计数是否具有有理生成函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John C"
+        ],
+        "locator": "John C, MathOverflow question 516232, revision 2, the full equivalence in the Conjecture block.",
+        "path": "README.md",
+        "prior_credit": "John C posed the characterization. Trureturing’s Theorem 1.10 refutes the claimed necessity of the root-of-unity ratio by an alternating positive integer sequence with recurrent counts for every finite integer digit set.",
+        "revision": "a767dffb744f849c47ff2df2480a7650c8e9a4ac",
+        "sha256": "77ec6a2b0590ffc7edb05c516c6adb2912fd67364b3df97fe15a7d6bebb70ed8"
+      },
+      "state": "preparing",
+      "target_digest": "2c05c312fa09a8eb304aef9a58365ac066f5393ce61c0ec258fdc70ead3c9657"
+    }
+  }
 }
